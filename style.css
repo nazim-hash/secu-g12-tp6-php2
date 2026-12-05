@@ -1,91 +1,128 @@
-:root {
-    --dark-blue: rgb(0, 0, 19);
-    --table-color: #294b68;
+/* TP 6 - PHP (part 2) : feuille de style commune à toutes les pages.
+   Elle reprend le style du TP4 (mêmes ids et mêmes classes). */
+
+/* ---------- Conteneur principal (id donné dans le TP4) ---------- */
+#table_container {
+    width: 900px;
+    max-width: 95%;
+    margin: 30px auto;
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+    background: #fff;
+    border: 2px solid #ddd;
 }
-* {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-body {
-    background-color: var(--dark-blue);
-    color: white;
-}
-/* Style for the table container */
-.table_container {
+
+/* ---------- Tableau ---------- */
+table {
     width: 100%;
-    height: 100%;
-    padding: 20px;
-}
-
-.table_container table {
-    width: 80%;
     border-collapse: collapse;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.table_container th, .table_container td {
-    border: 1px solid #ddd;
-    padding: 12px;
-    text-align: left;
-}
-
-.table_container tr th {
-    background-color: var(--table-color);
-    font-weight: bold;
+th {
+    background-color: #007bb8;
+    color: #fff;
+    padding: 10px 8px;
     text-align: center;
-    color: white;
+    font-size: 14px;
+    border: 1px solid #e5e5e5;
 }
 
-/* Step 3 */
-.table_container #onConsole {
-    margin-top: 10px;
-    padding: 10px 20px;
-    background-color: #ff7f50;
-    font-weight: 900;
-    border: none;
-    cursor: pointer;
-    border-radius: 4px;
+td {
+    padding: 10px 8px;
+    border: 1px solid #e5e5e5;
 }
 
+/* Colonnes (classes imposées par l'énoncé) */
+.col_number {
+    width: 60px;
+    text-align: center;
+}
 
-/* step 4 */
+.col_text {
+    text-align: left;
+    padding-left: 12px;
+}
 
-.table_container #container_summary {
+.col_chkbox {
+    width: 80px;
+    text-align: center;
+}
+
+/* ---------- Espace résumé : p1 à gauche, p3 à droite ---------- */
+#container_summary {
     display: flex;
     justify-content: space-between;
-    background-color: var(--table-color);
-    width: 79%;
-    height: max-content;
-    padding: 12px 10px;
+    align-items: center;
+    background-color: #efefef;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-bottom: 1px solid #ddd;
 }
 
-/* step 6  */
-.table_container #delete,
-.table_container #modify,
-.table_container #add_btn {
-    margin-top: 10px;
-    padding: 10px 20px;
-    font-weight: 900;
+/* ---------- Boutons ---------- */
+button {
     border: none;
+    color: #fff;
+    font-family: inherit;
+    font-weight: bold;
+    padding: 6px 10px;
     cursor: pointer;
-    border-radius: 4px;
 }
 
-.table_container #modify {
-    background-color: rgb(255, 196, 0);
-}
-.table_container #add_btn {
-    background-color: #48da24;
-}
-.table_container #delete {
-    background-color: #ff4c4c;
-}
+.btn-add   { background-color: green; }
+.btn-del   { background-color: red; }
+.btn-consol { background-color: orange; }
 
-.table_container .buttons {
+#container_btn {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 8px;
+    padding: 14px 12px;
+}
 
-    width: 79%;
+/* Chaque bouton est dans un petit formulaire (navigation) : on retire sa marge */
+#container_btn form {
+    margin: 0;
+}
+
+/* ---------- Pages de formulaires et de JSON ---------- */
+.conteneur-form {
+    width: 460px;
+    max-width: 95%;
+    margin: 30px auto;
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 16px;
+    color: #333;
+}
+
+.conteneur-form input[type="text"],
+.conteneur-form input[type="number"] {
+    width: 260px;
+    padding: 5px;
+    margin-left: 6px;
+    border: 1px solid #555;
+}
+
+/* Boutons bleus des pages de formulaires (Ajouter, Supprimer, Annuler, Retour) */
+.btn-bleu {
+    background-color: #007bb8;
+    font-size: 15px;
+    padding: 9px 18px;
+    margin-right: 6px;
+}
+
+/* Message d'erreur affiché au-dessus du formulaire */
+.erreur {
+    background: #ffd6d6;
+    border: 1px solid #e00000;
+    color: #900;
+    padding: 8px 10px;
+}
+
+/* Texte JSON affiché par dataJson.php */
+.json {
+    font-size: 15px;
+    line-height: 1.4;
+    word-wrap: break-word;
 }
